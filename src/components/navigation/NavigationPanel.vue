@@ -73,9 +73,6 @@ import ProfileHandler from './ProfileHandler.vue';
   .sub-navs {
     display: none;
   }
-  .sub-navs {
-    display: none;
-  }
   .navigation-column {
     margin-left: 0;
   }

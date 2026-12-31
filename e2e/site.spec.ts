@@ -28,7 +28,7 @@ test('renders the profile, tweets and page metadata', async ({ page }, testInfo)
     'content',
     site.meta.description,
   );
-  await expect(page.locator('.main-profile-info')).toContainText(site.profile.handle);
+  await expect(page.getByRole('main')).toContainText(site.profile.handle);
   await expect(page.locator('article')).toHaveCount(site.tweets.length);
 });
 

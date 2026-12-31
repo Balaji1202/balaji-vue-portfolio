@@ -46,7 +46,7 @@ defineProps<{ logo: ContactLogo }>();
   </svg>
   <svg
     v-else-if="logo === 'instagram'"
-    id="instagram=logo"
+    id="instagram-logo"
     aria-hidden="true"
     class="contact-logo"
     viewBox="0 0 40 40"
