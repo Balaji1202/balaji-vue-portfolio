@@ -12,9 +12,8 @@ defineProps<{ title: string; content: string; tags?: string; links: Link[] }>();
     <p style="margin-top: 0.5rem">{{ content }}</p>
     <template v-if="tags">
       <TagIcon />
-      <span class="project-sub-text">
-        {{ tags }}
-      </span>
+      <!-- Spaces kept from the original design: one between the tag icon and the text. -->
+      <span class="project-sub-text">{{ ` ${tags} ` }}</span>
     </template>
     <LinkList :links="links" />
   </div>
