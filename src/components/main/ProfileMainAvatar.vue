@@ -1,11 +1,20 @@
 <script setup lang="ts">
-import { imageUrl, site } from '@/site';
+import { site, siteImage } from '@/site';
+
+// Width and height let the browser size the avatar before it loads.
+const avatar = siteImage(site.avatar.img);
 </script>
 
 <template>
   <div class="main-avatar-wrapper">
     <div class="avatar-wrapper">
-      <img class="main-avatar" :src="imageUrl(site.avatar.img)" :alt="site.profile.name" />
+      <img
+        class="main-avatar"
+        :src="avatar.src"
+        :width="avatar.width"
+        :height="avatar.height"
+        :alt="site.profile.name"
+      />
     </div>
     <a
       class="follow-anchor"
@@ -27,6 +36,7 @@ import { imageUrl, site } from '@/site';
 }
 .main-avatar {
   width: 35%;
+  height: auto;
   border-radius: 9999px;
   border: 4px solid white;
 }

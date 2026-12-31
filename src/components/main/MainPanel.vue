@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { imageUrl, site } from '@/site';
+import { site, siteImage } from '@/site';
 import ExtrasPanel from '../extras/ExtrasPanel.vue';
 import TweetCard from '../tweet/TweetCard.vue';
 import HeaderPanel from './HeaderPanel.vue';
 import MainProfileInfo from './MainProfileInfo.vue';
 import ProfileMainAvatar from './ProfileMainAvatar.vue';
+
+// Width and height let the browser reserve the banner's space before it loads.
+const banner = siteImage(site.header.background);
 </script>
 
 <template>
@@ -12,7 +15,13 @@ import ProfileMainAvatar from './ProfileMainAvatar.vue';
     <HeaderPanel />
     <div class="main-content">
       <div id="home" class="header-banner">
-        <img class="header-image" :src="imageUrl(site.header.background)" alt="" />
+        <img
+          class="header-image"
+          :src="banner.src"
+          :width="banner.width"
+          :height="banner.height"
+          alt=""
+        />
       </div>
       <ProfileMainAvatar />
       <MainProfileInfo id="explore" />
@@ -39,6 +48,7 @@ import ProfileMainAvatar from './ProfileMainAvatar.vue';
 }
 .header-image {
   width: 100%;
+  height: auto;
 }
 .main-col-wrap {
   display: none;
