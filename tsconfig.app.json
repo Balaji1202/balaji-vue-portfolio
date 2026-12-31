@@ -13,6 +13,5 @@
       "@site/*": ["./sites/balaji/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "sites/**/*.ts"],
-  "exclude": ["src/**/*.test.ts"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "sites/**/*.ts"]
 }

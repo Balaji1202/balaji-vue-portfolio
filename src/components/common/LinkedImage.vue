@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { imageUrl } from '@/site';
+import { computed } from 'vue';
+import { siteImage } from '@/site';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     image?: string;
     href?: string;
@@ -10,6 +11,8 @@ withDefaults(
   }>(),
   { image: undefined, href: undefined, position: 'bottom' },
 );
+
+const photo = computed(() => (props.image ? siteImage(props.image) : undefined));
 </script>
 
 <template>
@@ -26,7 +29,9 @@ withDefaults(
         decoding="async"
         class="event-image"
         :class="`event-image-${position}`"
-        :src="imageUrl(image)"
+        :src="photo?.src"
+        :width="photo?.width"
+        :height="photo?.height"
         alt=""
       />
     </div>
@@ -40,7 +45,7 @@ withDefaults(
 }
 .event-image {
   width: 100%;
-  height: 100%;
+  height: auto;
   box-shadow: var(--shadow-header-theme);
   border-radius: 10px;
 }
