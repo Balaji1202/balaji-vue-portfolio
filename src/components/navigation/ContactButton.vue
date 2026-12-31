@@ -44,6 +44,9 @@ const ui = useUiStore();
   width: 13.5rem;
 }
 .contact-link {
+  /* A button shrinks to its content; the original link filled the column. */
+  display: block;
+  width: 100%;
   text-decoration: none;
   cursor: pointer;
 }
