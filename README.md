@@ -1,13 +1,13 @@
-# balaji-vue-portfolio
+# portfolio-vue
 
 Twitter-inspired profile sites built with Vue. One codebase serves two sites, each from its own config:
 
-| Site      | Live                                                 | Config                    |
-| --------- | ---------------------------------------------------- | ------------------------- |
-| `balaji`  | [balajisv.netlify.app](https://balajisv.netlify.app) | `sites/balaji/config.ts`  |
-| `zourney` | [zourney.netlify.app](https://zourney.netlify.app)   | `sites/zourney/config.ts` |
+| Site      | Live                                                         | Config                    |
+| --------- | ------------------------------------------------------------ | ------------------------- |
+| `balaji`  | [balajisv-vue.netlify.app](https://balajisv-vue.netlify.app) | `sites/balaji/config.ts`  |
+| `zourney` | [zourney.netlify.app](https://zourney.netlify.app)           | `sites/zourney/config.ts` |
 
-A React version of the same sites, kept in step for comparison, lives in [balaji-react-portfolio](https://github.com/Balaji1202/balaji-react-portfolio).
+A React version of the same sites, kept in step for comparison, lives in [portfolio-react](https://github.com/Balaji1202/portfolio-react). My current site and writing are at [balajisv.vercel.app](https://balajisv.vercel.app).
 
 ## Stack
 
@@ -74,7 +74,7 @@ Each site is its own Netlify site, linked to this repository. `netlify.toml` hol
 
 To link a Netlify site (once per site):
 
-1. In Netlify, open the site, then **Site configuration → Build & deploy → Link repository**, and pick `Balaji1202/balaji-vue-portfolio`, branch `master`.
+1. In Netlify, open the site, then **Site configuration → Build & deploy → Link repository**, and pick `Balaji1202/portfolio-vue`, branch `master`.
 2. In **Site configuration → Environment variables**, add `SITE` = `balaji` (or `zourney`).
 3. Trigger a deploy.
 
