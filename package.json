@@ -1,25 +1,64 @@
 {
-  "name": "twitter-recreation-portofolio",
-  "version": "0.1.0",
+  "name": "balaji-vue-portfolio",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
+  "description": "Twitter-inspired portfolio sites built with Vue. One codebase, one config per site.",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "dev": "vite --mode balaji",
+    "dev:balaji": "vite --mode balaji",
+    "dev:zourney": "vite --mode zourney",
+    "build": "vite build",
+    "build:balaji": "vite build --mode balaji",
+    "build:zourney": "vite build --mode zourney",
+    "build:all": "npm run build:balaji && npm run build:zourney",
+    "preview:balaji": "vite preview --mode balaji --port 4173",
+    "preview:zourney": "vite preview --mode zourney --port 4174",
+    "typecheck": "vue-tsc --build",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "validate": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "prepare": "husky"
   },
   "dependencies": {
-    "axios": ">=0.21.1",
-    "core-js": "^3.6.5",
-    "vue": "^2.6.11"
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "~4.4.0",
-    "@vue/cli-service": "~4.4.0",
-    "vue-template-compiler": "^2.6.11"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vite-imagetools": "^12.0.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5",
+    "zod": "^4.6.7"
   },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+  "lint-staged": {
+    "*.{ts,vue,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,md,html,yml,yaml}": "prettier --write"
+  }
 }
